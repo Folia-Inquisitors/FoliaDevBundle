@@ -5,7 +5,8 @@ on:
     - cron: '0 * * * *'
   workflow_dispatch:
 
-permissions: write-all
+permissions:
+  contents: write
 
 jobs:
   detect-latest:
@@ -54,8 +55,8 @@ jobs:
           printf "%s\n%s\n" "$latest_version" "$latest_commit" > CURRENT
           echo "New CURRENT file:"
           cat CURRENT
-          echo "version=$latest_version" >> $GITHUB_OUTPUT
-          echo "commit=$latest_commit" >> $GITHUB_OUTPUT
+          echo "version=$latest_version" >> "$GITHUB_OUTPUT"
+          echo "commit=$latest_commit" >> "$GITHUB_OUTPUT"
         env:
           GH_TOKEN: ${{ github.token }}
 

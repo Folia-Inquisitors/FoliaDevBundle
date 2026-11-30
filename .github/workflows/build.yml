@@ -10,7 +10,13 @@ on:
   repository_dispatch:
     types: [folia-update]
 
-permissions: write-all
+permissions:
+  contents: write
+
+# One deploy at a time: gh-pages is force-pushed, so two runs would race.
+concurrency:
+  group: deploy
+  cancel-in-progress: false
 
 jobs:
   build:
@@ -23,18 +29,16 @@ jobs:
       - name: Read CURRENT file
         id: current
         run: |
-          version=$(sed -n '1p' CURRENT)
-          commit=$(sed -n '2p' CURRENT)
-          echo "version=$version" >> $GITHUB_OUTPUT
-          echo "commit=$commit" >> $GITHUB_OUTPUT
+          echo "version=$(sed -n '1p' CURRENT)" >> "$GITHUB_OUTPUT"
+          echo "commit=$(sed -n '2p' CURRENT)" >> "$GITHUB_OUTPUT"
 
       - name: Determine branch to use
         id: branch
         run: |
           if [ -z "${{ github.event.inputs.branch }}" ]; then
-            echo "branch=ver/${{ steps.current.outputs.version }}" >> $GITHUB_OUTPUT
+            echo "branch=ver/${{ steps.current.outputs.version }}" >> "$GITHUB_OUTPUT"
           else
-            echo "branch=${{ github.event.inputs.branch }}" >> $GITHUB_OUTPUT
+            echo "branch=${{ github.event.inputs.branch }}" >> "$GITHUB_OUTPUT"
           fi
 
       - name: Checkout Folia
@@ -44,30 +48,40 @@ jobs:
           ref: ${{ steps.branch.outputs.branch }}
           path: Folia
 
-      - name: Checkout the Publish Repo
-        uses: actions/checkout@v7
-        with:
-          ref: gh-pages
-          path: repo
-
+      # Same toolchain Folia itself builds with (see its build.gradle.kts: Java 25).
       - name: Setup Java
         uses: actions/setup-java@v6
         with:
-          distribution: 'temurin'
-          java-version: 'latest'
+          distribution: 'zulu'
+          java-version: '25'
 
-      - name: Setup Git user
-        uses: qoomon/actions--setup-git@v1
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v6
 
+      - name: Apply Patches
+        run: |
+          git config --global user.email "no-reply@github.com"
+          git config --global user.name "GitHub Actions"
+          cd ./Folia
+          ./gradlew applyAllPatches --stacktrace
+
+      # Publishes dev-bundle + folia-api (jar/sources/javadoc) into an empty local repo.
       - name: Publish
         run: |
           cd ./Folia
-          ./gradlew applyAllPatches
-          ./gradlew -PpublishDevBundle -Dmaven.repo.local=$GITHUB_WORKSPACE/repo publishToMavenLocal
+          ./gradlew -PpublishDevBundle -Dmaven.repo.local="$RUNNER_TEMP/public" publishToMavenLocal --stacktrace
 
+      # gh-pages only ever holds one commit with the current MC version,
+      # so the repo does not grow with every build.
       - name: Push the gh-pages Repo
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          cd ./repo
-          git add .
-          git commit -m "Update Repo"
-          git push origin gh-pages
+          cd "$RUNNER_TEMP/public"
+          touch .nojekyll
+          git init -q -b gh-pages
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -qm "Update Repo"
+          git push -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" gh-pages
