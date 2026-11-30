@@ -1,0 +1,357 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "dev.folia",
+    "module": "dev-bundle",
+    "version": "26.3.fibuild.79.4e39ccd",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.8.1"
+    }
+  },
+  "variants": [
+    {
+      "name": "devBundle",
+      "attributes": {
+        "io.papermc.paperweight.dev-bundle-output": "zip"
+      },
+      "files": [
+        {
+          "name": "dev-bundle-26.3.fibuild.79.4e39ccd.zip",
+          "url": "dev-bundle-26.3.fibuild.79.4e39ccd.zip",
+          "size": 26882813,
+          "sha512": "ea85a59ba2c094367d3876a917f9dc1fd609756ea52c3ade5b0efbefafa5a938020da307db8b174b86184e793b245f9d4115b1146650a503fc5ae90006cfe140",
+          "sha256": "7cbc3c787dc300fc8ac2bda44891439a4ce0efecd044c7142974b4a63cc2d212",
+          "sha1": "2ef883612785a5bb655d6f9fb147ec743a512285",
+          "md5": "b93c614791116e20ea43e67e164fd928"
+        }
+      ]
+    },
+    {
+      "name": "serverRuntimeClasspath",
+      "attributes": {
+        "io.papermc.paperweight.dev-bundle-output": "serverDependencies",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "commons-lang",
+          "module": "commons-lang",
+          "version": {
+            "requires": "2.6"
+          }
+        },
+        {
+          "group": "org.xerial",
+          "module": "sqlite-jdbc",
+          "version": {
+            "requires": "3.49.1.0"
+          }
+        },
+        {
+          "group": "com.mysql",
+          "module": "mysql-connector-j",
+          "version": {
+            "requires": "9.2.0"
+          }
+        },
+        {
+          "group": "com.lmax",
+          "module": "disruptor",
+          "version": {
+            "requires": "3.4.4"
+          }
+        },
+        {
+          "group": "dev.folia",
+          "module": "folia-api",
+          "version": {
+            "requires": "26.3.fibuild.79.4e39ccd"
+          }
+        },
+        {
+          "group": "ca.spottedleaf.leafpile",
+          "module": "bom",
+          "version": {
+            "requires": "1.3.3"
+          },
+          "attributes": {
+            "org.gradle.category": "platform"
+          },
+          "endorseStrictVersions": true
+        },
+        {
+          "group": "ca.spottedleaf.leafpile",
+          "module": "common"
+        },
+        {
+          "group": "ca.spottedleaf.leafpile",
+          "module": "concurrentutil"
+        },
+        {
+          "group": "ca.spottedleaf.leafpile",
+          "module": "converter"
+        },
+        {
+          "group": "ca.spottedleaf.leafpile",
+          "module": "ioutil"
+        },
+        {
+          "group": "ca.spottedleaf.leafpile",
+          "module": "profiler"
+        },
+        {
+          "group": "org.jline",
+          "module": "jline-terminal-ffm",
+          "version": {
+            "requires": "4.4.6"
+          }
+        },
+        {
+          "group": "net.minecrell",
+          "module": "terminalconsoleappender",
+          "version": {
+            "requires": "1.3.0"
+          }
+        },
+        {
+          "group": "net.kyori",
+          "module": "adventure-text-serializer-ansi"
+        },
+        {
+          "group": "org.apache.logging.log4j",
+          "module": "log4j-core",
+          "version": {
+            "requires": "2.26.0"
+          }
+        },
+        {
+          "group": "com.velocitypowered",
+          "module": "velocity-native",
+          "version": {
+            "requires": "4.1.0"
+          },
+          "excludes": [
+            {
+              "group": "*",
+              "module": "*"
+            }
+          ]
+        },
+        {
+          "group": "io.netty",
+          "module": "netty-codec-haproxy",
+          "version": {
+            "requires": "4.2.16.Final"
+          }
+        },
+        {
+          "group": "org.apache.logging.log4j",
+          "module": "log4j-iostreams",
+          "version": {
+            "requires": "2.26.0"
+          }
+        },
+        {
+          "group": "org.ow2.asm",
+          "module": "asm-commons",
+          "version": {
+            "requires": "9.11.1"
+          }
+        },
+        {
+          "group": "org.spongepowered",
+          "module": "configurate-yaml",
+          "version": {
+            "requires": "4.2.0"
+          }
+        },
+        {
+          "group": "com.googlecode.json-simple",
+          "module": "json-simple",
+          "version": {
+            "requires": "1.1.1"
+          },
+          "excludes": [
+            {
+              "group": "*",
+              "module": "*"
+            }
+          ]
+        },
+        {
+          "group": "me.lucko",
+          "module": "spark-api",
+          "version": {
+            "requires": "0.1-20240720.200737-2"
+          }
+        },
+        {
+          "group": "me.lucko",
+          "module": "spark-paper",
+          "version": {
+            "requires": "1.10.191"
+          }
+        },
+        {
+          "group": "io.papermc",
+          "module": "mache",
+          "version": {
+            "requires": "26.3+build.2"
+          }
+        }
+      ]
+    },
+    {
+      "name": "serverCompileClasspath",
+      "attributes": {
+        "io.papermc.paperweight.dev-bundle-output": "serverDependencies",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "dev.folia",
+          "module": "folia-api",
+          "version": {
+            "requires": "26.3.fibuild.79.4e39ccd"
+          }
+        },
+        {
+          "group": "ca.spottedleaf.leafpile",
+          "module": "bom",
+          "version": {
+            "requires": "1.3.3"
+          },
+          "attributes": {
+            "org.gradle.category": "platform"
+          },
+          "endorseStrictVersions": true
+        },
+        {
+          "group": "ca.spottedleaf.leafpile",
+          "module": "common"
+        },
+        {
+          "group": "ca.spottedleaf.leafpile",
+          "module": "concurrentutil"
+        },
+        {
+          "group": "ca.spottedleaf.leafpile",
+          "module": "converter"
+        },
+        {
+          "group": "ca.spottedleaf.leafpile",
+          "module": "ioutil"
+        },
+        {
+          "group": "ca.spottedleaf.leafpile",
+          "module": "profiler"
+        },
+        {
+          "group": "org.jline",
+          "module": "jline-terminal-ffm",
+          "version": {
+            "requires": "4.4.6"
+          }
+        },
+        {
+          "group": "net.minecrell",
+          "module": "terminalconsoleappender",
+          "version": {
+            "requires": "1.3.0"
+          }
+        },
+        {
+          "group": "net.kyori",
+          "module": "adventure-text-serializer-ansi"
+        },
+        {
+          "group": "org.apache.logging.log4j",
+          "module": "log4j-core",
+          "version": {
+            "requires": "2.26.0"
+          }
+        },
+        {
+          "group": "com.velocitypowered",
+          "module": "velocity-native",
+          "version": {
+            "requires": "4.1.0"
+          },
+          "excludes": [
+            {
+              "group": "*",
+              "module": "*"
+            }
+          ]
+        },
+        {
+          "group": "io.netty",
+          "module": "netty-codec-haproxy",
+          "version": {
+            "requires": "4.2.16.Final"
+          }
+        },
+        {
+          "group": "org.apache.logging.log4j",
+          "module": "log4j-iostreams",
+          "version": {
+            "requires": "2.26.0"
+          }
+        },
+        {
+          "group": "org.ow2.asm",
+          "module": "asm-commons",
+          "version": {
+            "requires": "9.11.1"
+          }
+        },
+        {
+          "group": "org.spongepowered",
+          "module": "configurate-yaml",
+          "version": {
+            "requires": "4.2.0"
+          }
+        },
+        {
+          "group": "com.googlecode.json-simple",
+          "module": "json-simple",
+          "version": {
+            "requires": "1.1.1"
+          },
+          "excludes": [
+            {
+              "group": "*",
+              "module": "*"
+            }
+          ]
+        },
+        {
+          "group": "me.lucko",
+          "module": "spark-api",
+          "version": {
+            "requires": "0.1-20240720.200737-2"
+          }
+        },
+        {
+          "group": "me.lucko",
+          "module": "spark-paper",
+          "version": {
+            "requires": "1.10.191"
+          }
+        },
+        {
+          "group": "io.papermc",
+          "module": "mache",
+          "version": {
+            "requires": "26.3+build.2"
+          }
+        }
+      ]
+    }
+  ]
+}

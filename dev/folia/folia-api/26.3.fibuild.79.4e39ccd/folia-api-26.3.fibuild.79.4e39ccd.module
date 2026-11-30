@@ -1,0 +1,501 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "dev.folia",
+    "module": "folia-api",
+    "version": "26.3.fibuild.79.4e39ccd",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.8.1"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "io.papermc.paperweight.main-capability": "dev.folia:folia-api:26.3.fibuild.79.4e39ccd",
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "com.google.guava",
+          "module": "guava",
+          "version": {
+            "requires": "33.6.0-jre"
+          }
+        },
+        {
+          "group": "com.google.code.gson",
+          "module": "gson",
+          "version": {
+            "requires": "2.14.0"
+          }
+        },
+        {
+          "group": "org.yaml",
+          "module": "snakeyaml",
+          "version": {
+            "requires": "2.2"
+          }
+        },
+        {
+          "group": "org.joml",
+          "module": "joml",
+          "version": {
+            "requires": "1.10.9"
+          }
+        },
+        {
+          "group": "it.unimi.dsi",
+          "module": "fastutil",
+          "version": {
+            "requires": "8.5.18"
+          }
+        },
+        {
+          "group": "org.apache.logging.log4j",
+          "module": "log4j-api",
+          "version": {
+            "requires": "2.26.0"
+          }
+        },
+        {
+          "group": "org.slf4j",
+          "module": "slf4j-api",
+          "version": {
+            "requires": "2.0.17"
+          }
+        },
+        {
+          "group": "com.mojang",
+          "module": "brigadier",
+          "version": {
+            "requires": "1.3.11"
+          }
+        },
+        {
+          "group": "net.md-5",
+          "module": "bungeecord-chat",
+          "version": {
+            "requires": "1.21-R0.2-deprecated+build.21"
+          },
+          "excludes": [
+            {
+              "group": "com.google.guava",
+              "module": "guava"
+            }
+          ]
+        },
+        {
+          "group": "org.apache.maven",
+          "module": "maven-resolver-provider",
+          "version": {
+            "requires": "3.9.6"
+          }
+        },
+        {
+          "group": "net.kyori",
+          "module": "adventure-bom",
+          "version": {
+            "requires": "5.2.0"
+          },
+          "attributes": {
+            "org.gradle.category": "platform"
+          },
+          "endorseStrictVersions": true
+        },
+        {
+          "group": "net.kyori",
+          "module": "adventure-api"
+        },
+        {
+          "group": "net.kyori",
+          "module": "adventure-key"
+        },
+        {
+          "group": "net.kyori",
+          "module": "adventure-text-minimessage"
+        },
+        {
+          "group": "net.kyori",
+          "module": "adventure-text-serializer-gson"
+        },
+        {
+          "group": "net.kyori",
+          "module": "adventure-text-serializer-legacy"
+        },
+        {
+          "group": "net.kyori",
+          "module": "adventure-text-serializer-plain"
+        },
+        {
+          "group": "net.kyori",
+          "module": "adventure-text-logger-slf4j"
+        },
+        {
+          "group": "org.jspecify",
+          "module": "jspecify",
+          "version": {
+            "requires": "1.0.0"
+          }
+        },
+        {
+          "group": "org.checkerframework",
+          "module": "checker-qual",
+          "version": {
+            "requires": "4.2.3"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "folia-api-26.3.fibuild.79.4e39ccd.jar",
+          "url": "folia-api-26.3.fibuild.79.4e39ccd.jar",
+          "size": 2978932,
+          "sha512": "917f8870a4eac1b77967b1eefde41f046af71926deaee5410963b8d26c269d124ae905be328c5b952000ed01c8709ca5691dc2dc9a33baf11b6eac8a9ed8debb",
+          "sha256": "2366b0d70de086613cf340d945942ed5fbea4c927b54f9c35128d5f20649076f",
+          "sha1": "46780799ebdc59592d5db8f8a6310070f5989740",
+          "md5": "019457ea024e3ee80ee8a590b2574778"
+        }
+      ],
+      "capabilities": [
+        {
+          "group": "org.spigotmc",
+          "name": "spigot-api",
+          "version": "26.3.fibuild.79.4e39ccd"
+        },
+        {
+          "group": "com.destroystokyo.paper",
+          "name": "paper-mojangapi",
+          "version": "26.3.fibuild.79.4e39ccd"
+        },
+        {
+          "group": "io.papermc.paper",
+          "name": "paper-mojangapi",
+          "version": "26.3.fibuild.79.4e39ccd"
+        },
+        {
+          "group": "com.destroystokyo.paper",
+          "name": "paper-api",
+          "version": "26.3.fibuild.79.4e39ccd"
+        },
+        {
+          "group": "org.bukkit",
+          "name": "bukkit",
+          "version": "26.3.fibuild.79.4e39ccd"
+        },
+        {
+          "group": "dev.folia",
+          "name": "folia-api",
+          "version": "26.3.fibuild.79.4e39ccd"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "io.papermc.paperweight.main-capability": "dev.folia:folia-api:26.3.fibuild.79.4e39ccd",
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "org.apache.maven.resolver",
+          "module": "maven-resolver-connector-basic",
+          "version": {
+            "requires": "1.9.18"
+          }
+        },
+        {
+          "group": "org.apache.maven.resolver",
+          "module": "maven-resolver-transport-http",
+          "version": {
+            "requires": "1.9.18"
+          }
+        },
+        {
+          "group": "com.google.guava",
+          "module": "guava",
+          "version": {
+            "requires": "33.6.0-jre"
+          }
+        },
+        {
+          "group": "com.google.code.gson",
+          "module": "gson",
+          "version": {
+            "requires": "2.14.0"
+          }
+        },
+        {
+          "group": "org.yaml",
+          "module": "snakeyaml",
+          "version": {
+            "requires": "2.2"
+          }
+        },
+        {
+          "group": "org.joml",
+          "module": "joml",
+          "version": {
+            "requires": "1.10.9"
+          }
+        },
+        {
+          "group": "it.unimi.dsi",
+          "module": "fastutil",
+          "version": {
+            "requires": "8.5.18"
+          }
+        },
+        {
+          "group": "org.apache.logging.log4j",
+          "module": "log4j-api",
+          "version": {
+            "requires": "2.26.0"
+          }
+        },
+        {
+          "group": "org.slf4j",
+          "module": "slf4j-api",
+          "version": {
+            "requires": "2.0.17"
+          }
+        },
+        {
+          "group": "com.mojang",
+          "module": "brigadier",
+          "version": {
+            "requires": "1.3.11"
+          }
+        },
+        {
+          "group": "net.md-5",
+          "module": "bungeecord-chat",
+          "version": {
+            "requires": "1.21-R0.2-deprecated+build.21"
+          },
+          "excludes": [
+            {
+              "group": "com.google.guava",
+              "module": "guava"
+            }
+          ]
+        },
+        {
+          "group": "org.apache.maven",
+          "module": "maven-resolver-provider",
+          "version": {
+            "requires": "3.9.6"
+          }
+        },
+        {
+          "group": "net.kyori",
+          "module": "adventure-bom",
+          "version": {
+            "requires": "5.2.0"
+          },
+          "attributes": {
+            "org.gradle.category": "platform"
+          },
+          "endorseStrictVersions": true
+        },
+        {
+          "group": "net.kyori",
+          "module": "adventure-api"
+        },
+        {
+          "group": "net.kyori",
+          "module": "adventure-key"
+        },
+        {
+          "group": "net.kyori",
+          "module": "adventure-text-minimessage"
+        },
+        {
+          "group": "net.kyori",
+          "module": "adventure-text-serializer-gson"
+        },
+        {
+          "group": "net.kyori",
+          "module": "adventure-text-serializer-legacy"
+        },
+        {
+          "group": "net.kyori",
+          "module": "adventure-text-serializer-plain"
+        },
+        {
+          "group": "net.kyori",
+          "module": "adventure-text-logger-slf4j"
+        },
+        {
+          "group": "org.jspecify",
+          "module": "jspecify",
+          "version": {
+            "requires": "1.0.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "folia-api-26.3.fibuild.79.4e39ccd.jar",
+          "url": "folia-api-26.3.fibuild.79.4e39ccd.jar",
+          "size": 2978932,
+          "sha512": "917f8870a4eac1b77967b1eefde41f046af71926deaee5410963b8d26c269d124ae905be328c5b952000ed01c8709ca5691dc2dc9a33baf11b6eac8a9ed8debb",
+          "sha256": "2366b0d70de086613cf340d945942ed5fbea4c927b54f9c35128d5f20649076f",
+          "sha1": "46780799ebdc59592d5db8f8a6310070f5989740",
+          "md5": "019457ea024e3ee80ee8a590b2574778"
+        }
+      ],
+      "capabilities": [
+        {
+          "group": "org.spigotmc",
+          "name": "spigot-api",
+          "version": "26.3.fibuild.79.4e39ccd"
+        },
+        {
+          "group": "com.destroystokyo.paper",
+          "name": "paper-mojangapi",
+          "version": "26.3.fibuild.79.4e39ccd"
+        },
+        {
+          "group": "io.papermc.paper",
+          "name": "paper-mojangapi",
+          "version": "26.3.fibuild.79.4e39ccd"
+        },
+        {
+          "group": "com.destroystokyo.paper",
+          "name": "paper-api",
+          "version": "26.3.fibuild.79.4e39ccd"
+        },
+        {
+          "group": "org.bukkit",
+          "name": "bukkit",
+          "version": "26.3.fibuild.79.4e39ccd"
+        },
+        {
+          "group": "dev.folia",
+          "name": "folia-api",
+          "version": "26.3.fibuild.79.4e39ccd"
+        }
+      ]
+    },
+    {
+      "name": "sourcesElements",
+      "attributes": {
+        "io.papermc.paperweight.main-capability": "dev.folia:folia-api:26.3.fibuild.79.4e39ccd",
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "folia-api-26.3.fibuild.79.4e39ccd-sources.jar",
+          "url": "folia-api-26.3.fibuild.79.4e39ccd-sources.jar",
+          "size": 2117649,
+          "sha512": "beac6dd21506bfea71a834c83c007d5934bab68c226e1583028efefec2c25ea8497eef38a91017bdc12ff1b90e9707eb735f558ddbcbea633178ba4e645b0169",
+          "sha256": "041b3997dd040642910052f53b051bd15a334d3dcc9b8e48c48cdb343e0ecefb",
+          "sha1": "28324fbf639e84a67eca099af8d47b3efe0a52ba",
+          "md5": "fc25038c87cf583af1c40d5c65c0bcb7"
+        }
+      ],
+      "capabilities": [
+        {
+          "group": "org.spigotmc",
+          "name": "spigot-api",
+          "version": "26.3.fibuild.79.4e39ccd"
+        },
+        {
+          "group": "com.destroystokyo.paper",
+          "name": "paper-mojangapi",
+          "version": "26.3.fibuild.79.4e39ccd"
+        },
+        {
+          "group": "io.papermc.paper",
+          "name": "paper-mojangapi",
+          "version": "26.3.fibuild.79.4e39ccd"
+        },
+        {
+          "group": "com.destroystokyo.paper",
+          "name": "paper-api",
+          "version": "26.3.fibuild.79.4e39ccd"
+        },
+        {
+          "group": "org.bukkit",
+          "name": "bukkit",
+          "version": "26.3.fibuild.79.4e39ccd"
+        },
+        {
+          "group": "dev.folia",
+          "name": "folia-api",
+          "version": "26.3.fibuild.79.4e39ccd"
+        }
+      ]
+    },
+    {
+      "name": "javadocElements",
+      "attributes": {
+        "io.papermc.paperweight.main-capability": "dev.folia:folia-api:26.3.fibuild.79.4e39ccd",
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "javadoc",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "folia-api-26.3.fibuild.79.4e39ccd-javadoc.jar",
+          "url": "folia-api-26.3.fibuild.79.4e39ccd-javadoc.jar",
+          "size": 22226630,
+          "sha512": "aaee96a9be50f23d1c53d290dc9780de72afa9e4018ab739dcfd92711b30fa4b784cc2804cf310eb222a68e660c33654a947d171015e3354e03817185d8b9794",
+          "sha256": "a1342d2f03040a81186b98443767f71721d89c95f89624d21faca53d25d9e494",
+          "sha1": "6431307bed3ef84d66207b1c0e8d1c2b9d265f51",
+          "md5": "4b8f8484615bc6531b3656c894141369"
+        }
+      ],
+      "capabilities": [
+        {
+          "group": "org.spigotmc",
+          "name": "spigot-api",
+          "version": "26.3.fibuild.79.4e39ccd"
+        },
+        {
+          "group": "com.destroystokyo.paper",
+          "name": "paper-mojangapi",
+          "version": "26.3.fibuild.79.4e39ccd"
+        },
+        {
+          "group": "io.papermc.paper",
+          "name": "paper-mojangapi",
+          "version": "26.3.fibuild.79.4e39ccd"
+        },
+        {
+          "group": "com.destroystokyo.paper",
+          "name": "paper-api",
+          "version": "26.3.fibuild.79.4e39ccd"
+        },
+        {
+          "group": "org.bukkit",
+          "name": "bukkit",
+          "version": "26.3.fibuild.79.4e39ccd"
+        },
+        {
+          "group": "dev.folia",
+          "name": "folia-api",
+          "version": "26.3.fibuild.79.4e39ccd"
+        }
+      ]
+    }
+  ]
+}
