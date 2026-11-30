@@ -55,6 +55,15 @@ jobs:
           path: repo
           fetch-depth: 1
 
+      # Published version: <mcVersion>.fibuild.<run number>.<folia commit>
+      # e.g. 26.3.fibuild.57.4e39ccd -> consumers can ask for 26.3.fibuild.+
+      - name: Determine published version
+        id: version
+        run: |
+          mc=$(grep -m1 '^mcVersion=' Folia/gradle.properties | cut -d= -f2 | tr -d '[:space:]')
+          sha=$(git -C Folia rev-parse --short=7 HEAD)
+          echo "version=$mc.fibuild.${{ github.run_number }}.$sha" >> "$GITHUB_OUTPUT"
+
       # Same toolchain Folia itself builds with (see its build.gradle.kts: Java 25).
       - name: Setup Java
         uses: actions/setup-java@v6
@@ -74,30 +83,74 @@ jobs:
 
       # Publishes dev-bundle + folia-api (jar/sources/javadoc) straight into the gh-pages worktree.
       - name: Publish
+        env:
+          FOLIA_VERSION: ${{ steps.version.outputs.version }}
         run: |
           cd ./Folia
-          ./gradlew -PpublishDevBundle -Dmaven.repo.local="$GITHUB_WORKSPACE/repo" publishToMavenLocal --stacktrace
+          ./gradlew -PpublishDevBundle \
+            --init-script "$GITHUB_WORKSPACE/.github/gradle/version.init.gradle.kts" \
+            -Dmaven.repo.local="$GITHUB_WORKSPACE/repo" \
+            publishToMavenLocal --stacktrace
 
-      # Older MC versions are kept so plugins pinned to them keep resolving.
+      # Keeps the newest build of the last KEEP_VERSIONS MC versions, one build per
+      # MC version, so 26.3.fibuild.+ always resolves to the current 26.3 build.
       - name: Prune old versions
         env:
+          BUILT_VERSION: ${{ steps.version.outputs.version }}
           KEEP_VERSIONS: 3
         run: |
           cd "$GITHUB_WORKSPACE/repo"
           for artifact in dev-bundle folia-api; do
             dir="dev/folia/$artifact"
-            rm -rf "$dir/unspecified" # junk from a build without a version property
-            ls "$dir" | grep -v '^maven-metadata' | sort -Vr \
-              | tail -n +$((KEEP_VERSIONS + 1)) | while read -r version; do
-                echo "dropping $artifact $version"
-                rm -rf "$dir/$version"
-              done
+            ls "$dir" | grep -v '^maven-metadata' > /tmp/all
+            # Group by MC version ("26.3.fibuild.57.abc" -> "26.3"); only the
+            # .fibuild. scheme survives, so leftover .local-SNAPSHOT dirs go away.
+            awk -v built="$BUILT_VERSION" '
+              index($0, ".fibuild.") == 0 { next }
+              {
+                group = $0
+                sub(/\.fibuild\..*$/, "", group)
+                if (!(group in chosen)) chosen[group] = $0
+                if ($0 == built) chosen[group] = $0
+              }
+              END { for (group in chosen) print chosen[group] }
+            ' /tmp/all | sort -Vr | head -n "$KEEP_VERSIONS" > /tmp/keep
+            grep -qxF "$BUILT_VERSION" /tmp/keep || echo "$BUILT_VERSION" >> /tmp/keep
+            grep -vxFf /tmp/keep /tmp/all | while read -r version; do
+              echo "dropping $artifact $version"
+              rm -rf "$dir/$version"
+            done
+          done
+
+      # maven-metadata.xml is what makes dynamic versions (26.3.fibuild.+) resolve;
+      # publishToMavenLocal only writes the local-only maven-metadata-local.xml.
+      - name: Write maven-metadata.xml
+        run: |
+          cd "$GITHUB_WORKSPACE/repo"
+          for artifact in dev-bundle folia-api; do
+            dir="dev/folia/$artifact"
+            find "$dir" -name 'maven-metadata-local.xml' -delete
+            versions=$(ls "$dir" | grep -v '^maven-metadata' | sort -V)
+            latest=$(printf '%s\n' "$versions" | tail -n1)
+            {
+              echo '<?xml version="1.0" encoding="UTF-8"?>'
+              echo '<metadata>'
+              echo "  <groupId>dev.folia</groupId>"
+              echo "  <artifactId>$artifact</artifactId>"
+              echo '  <versioning>'
+              echo "    <latest>$latest</latest>"
+              echo "    <release>$latest</release>"
+              echo '    <versions>'
+              printf '      <version>%s</version>\n' $versions
+              echo '    </versions>'
+              echo "    <lastUpdated>$(date -u +%Y%m%d%H%M%S)</lastUpdated>"
+              echo '  </versioning>'
+              echo '</metadata>'
+            } > "$dir/maven-metadata.xml"
           done
 
       # gh-pages is rewritten as a single commit on every build, so the repo stays
       # at KEEP_VERSIONS worth of artifacts instead of growing with every release.
-      # Note: the top-level maven-metadata-local.xml only lists the newest version;
-      # older ones are resolved by their pinned coordinates, which need no metadata.
       - name: Push the gh-pages Repo
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

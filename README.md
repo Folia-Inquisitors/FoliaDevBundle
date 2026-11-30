@@ -8,11 +8,13 @@ Although PaperMC has a similar Maven repository exactly for this, they are slow 
 
 ## What is published
 
-Only the last 3 Folia versions are published: `gh-pages` is force-pushed as a single commit on every build, so the repository stays at three `dev-bundle` + `folia-api` sets instead of growing with every MC release.
+Versions look like `26.3.fibuild.57.4e39ccd` (`<mcVersion>.fibuild.<workflow run>.<Folia commit>`), so every build is addressable by the Folia commit it came from. `gh-pages` is force-pushed as a single commit on every build and keeps only the newest build of the last 3 MC versions, so the repo does not grow with every Folia update.
 
 ```
-dev/folia/dev-bundle/<version>.local-SNAPSHOT/
-dev/folia/folia-api/<version>.local-SNAPSHOT/
+dev/folia/dev-bundle/<version>/
+dev/folia/folia-api/<version>/
+dev/folia/dev-bundle/maven-metadata.xml   # makes 26.3.fibuild.+ resolvable
+dev/folia/folia-api/maven-metadata.xml
 ```
 
 ## Usage
@@ -25,4 +27,11 @@ repositories {
     }
     // Your other repositories
 }
+
+dependencies {
+    compileOnly("dev.folia:dev-bundle:26.3.fibuild.+") // newest 26.3 build
+    // or pin the exact build: 26.3.fibuild.57.4e39ccd
+}
 ```
+
+Dynamic versions are cached for 24h by Gradle; pass `--refresh-dependencies` (or set `cacheDynamicVersionsFor 0, "seconds"`) when you need the very latest build.
