@@ -48,6 +48,13 @@ jobs:
           ref: ${{ steps.branch.outputs.branch }}
           path: Folia
 
+      - name: Checkout the Publish Repo
+        uses: actions/checkout@v7
+        with:
+          ref: gh-pages
+          path: repo
+          fetch-depth: 1
+
       # Same toolchain Folia itself builds with (see its build.gradle.kts: Java 25).
       - name: Setup Java
         uses: actions/setup-java@v6
@@ -65,23 +72,42 @@ jobs:
           cd ./Folia
           ./gradlew applyAllPatches --stacktrace
 
-      # Publishes dev-bundle + folia-api (jar/sources/javadoc) into an empty local repo.
+      # Publishes dev-bundle + folia-api (jar/sources/javadoc) straight into the gh-pages worktree.
       - name: Publish
         run: |
           cd ./Folia
-          ./gradlew -PpublishDevBundle -Dmaven.repo.local="$RUNNER_TEMP/public" publishToMavenLocal --stacktrace
+          ./gradlew -PpublishDevBundle -Dmaven.repo.local="$GITHUB_WORKSPACE/repo" publishToMavenLocal --stacktrace
 
-      # gh-pages only ever holds one commit with the current MC version,
-      # so the repo does not grow with every build.
+      # Older MC versions are kept so plugins pinned to them keep resolving.
+      - name: Prune old versions
+        env:
+          KEEP_VERSIONS: 3
+        run: |
+          cd "$GITHUB_WORKSPACE/repo"
+          for artifact in dev-bundle folia-api; do
+            dir="dev/folia/$artifact"
+            rm -rf "$dir/unspecified" # junk from a build without a version property
+            ls "$dir" | grep -v '^maven-metadata' | sort -Vr \
+              | tail -n +$((KEEP_VERSIONS + 1)) | while read -r version; do
+                echo "dropping $artifact $version"
+                rm -rf "$dir/$version"
+              done
+          done
+
+      # gh-pages is rewritten as a single commit on every build, so the repo stays
+      # at KEEP_VERSIONS worth of artifacts instead of growing with every release.
+      # Note: the top-level maven-metadata-local.xml only lists the newest version;
+      # older ones are resolved by their pinned coordinates, which need no metadata.
       - name: Push the gh-pages Repo
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          cd "$RUNNER_TEMP/public"
+          cd "$GITHUB_WORKSPACE/repo"
           touch .nojekyll
-          git init -q -b gh-pages
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -q --orphan clean
+          git rm -rq --cached .
           git add -A
-          git commit -qm "Update Repo"
-          git push -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" gh-pages
+          git -c user.name="github-actions[bot]" \
+              -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -qm "Update Repo"
+          git push -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:gh-pages

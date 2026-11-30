@@ -8,7 +8,7 @@ Although PaperMC has a similar Maven repository exactly for this, they are slow 
 
 ## What is published
 
-Only the latest Folia version is published: `gh-pages` is force-pushed as a single commit on every build, so the repository stays around the size of one `dev-bundle` + `folia-api` set instead of growing with every MC release.
+Only the last 3 Folia versions are published: `gh-pages` is force-pushed as a single commit on every build, so the repository stays at three `dev-bundle` + `folia-api` sets instead of growing with every MC release.
 
 ```
 dev/folia/dev-bundle/<version>.local-SNAPSHOT/
